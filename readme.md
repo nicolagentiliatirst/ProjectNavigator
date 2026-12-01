@@ -1,3 +1,13 @@
+# Project Navigator v13.2 — 1 dicembre 2026
+
+## Aggiornamenti
+- **Avanzamento unico:** la modifica di stato e percentuale in qualsiasi scheda task aggiorna la stessa registrazione, usata da Gantt e Panoramica. Il Gantt evidenzia la percentuale e la Panoramica visualizza task completati, in corso e avanzamento medio non ponderato.
+- **Tariffe mensili:** nella rendicontazione del personale, scegli un ricercatore e premi **Imposta / modifica tariffa mensile**. Specifica validità temporale e costo per MP; l'importo è ricalcolato dalla tariffa attiva × mesi-persona. Le tariffe si possono gestire anche in Partner & Team, nella scheda della persona.
+- **Esplora progetto:** i nominativi sono in evidenza, mentre gli ID interni restano in piccolo e secondari.
+- Persistenza in browser e backup JSON completo mantenuti.
+
+**Nota contabile:** la tariffa inserita è un costo gestionale per MP; non è automaticamente la tariffa eleggibile secondo le regole del finanziatore. Verificare con amministrazione prima della rendicontazione definitiva.
+
 # Project Navigator v13.1 — 1 dicembre 2026
 
 ## Novità
