@@ -1,3 +1,13 @@
+# Project Navigator v13.0 — 1 dicembre 2026
+
+## Novità
+- Allineamento a destra dei valori numerici nelle tabelle (valute, percentuali, mesi-persona e conteggi).
+- PERT completo: 38 nodi corrispondenti ai 38 task presenti nel progetto. Conservate le 24 dipendenze già modellate; i task precedentemente assenti non ricevono collegamenti inventati.
+- Scheda Partner & Team: contatti nominativi del documento `PartA_OncoAI_Final.docx`, con qualifica, posizione/ruolo, tipo di referente, fonte e casella *Personale rendicontabile verificato*. Senza conferma, i nominativi non sono automaticamente classificati come personale rendicontabile, e i costi/contratti non sono inventati.
+
+## Importante
+Il JSON è il dato pre-caricato della nuova versione. Se hai inserito informazioni nel browser, **esporta prima un backup**, perché importare il JSON sostituisce lo stato locale.
+
 # Project Navigator v11 — Abstract Markdown e metadati
 
 ## File inclusi
@@ -45,3 +55,10 @@ La resa Markdown supporta titoli `#`, elenchi, testo **grassetto**, *corsivo*, `
 **Avvertenza sull'aggiornamento:** esporta un backup del browser prima di importare il nuovo JSON: l'importazione sostituisce il dataset locale.
 
 I referenti organizzativi presenti in Part A sono conservati nel profilo partner sotto `contacts` e visualizzati nella scheda di modifica; non sono automaticamente classificati come ricercatori rendicontabili.
+
+
+## Versione 12.1 — Stato del progetto e numero release
+
+- La dicitura nell'intestazione è ora dinamica: se l'app contiene oggetti del progetto mostra il nome breve e **progetto caricato**, altrimenti **Nessun progetto caricato**. Si aggiorna dopo importazione JSON, svuotamento e modifiche al progetto, anche dopo F5.
+- La versione software e la data di rilascio sono mostrate nel piè di pagina laterale: **v12.1 — 1 dicembre 2026**.
+- I dati del progetto e la chiave localStorage restano invariati rispetto alla v12 per conservare la compatibilità.
