@@ -25,11 +25,18 @@
 .multi-budget-options label:hover{background:#e8f3f5;color:#142c35}
 .multi-budget-options input{accent-color:#087c87;width:16px;height:16px}
 .multi-budget-separator{height:1px;background:#d7e0e5;margin:6px 0}
-</style></head><body>
+
+/* Abstract v11 — Markdown leggibile e form di metadati */
+.markdown-content{line-height:1.65;overflow-wrap:anywhere}.markdown-content p{margin:0 0 .75rem}.markdown-content h3,.markdown-content h4,.markdown-content h5,.markdown-content h6{margin:1rem 0 .4rem;color:#153f52}.markdown-content ul,.markdown-content ol{padding-left:1.5rem;margin:.5rem 0 1rem}.markdown-content li{margin:.25rem 0}.markdown-content blockquote{margin:.8rem 0;padding:.6rem 1rem;border-left:3px solid var(--teal);background:#eff7f8}.markdown-content code{font:12px ui-monospace,monospace;background:#edf3f5;border-radius:4px;padding:2px 4px}.markdown-content pre{overflow:auto;background:#edf3f5;border-radius:8px;padding:12px}.markdown-content pre code{padding:0}.markdown-content hr{border:0;border-top:1px solid #d5e0e6;margin:1rem 0}.project-abstract-subtitle{font-size:16px;color:#315d70;font-weight:600;margin:.4rem 0 1rem}.drawer .field{margin-bottom:12px}.drawer .field input,.drawer .field textarea{width:100%}
+</style>
+<style>
+.team-partners{overflow:auto;max-height:510px}.team-partners table{min-width:920px}.team-grid{grid-template-columns:minmax(430px,1.4fr) minmax(350px,1fr)}.team-wide{width:100%;flex-basis:100%}.team-wide textarea{width:100%;min-height:84px}.team-edit-fields .field{min-width:200px;flex:1}.map-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0}.map-nav small{color:#657b88}.team-map{overflow:hidden;user-select:none}.team-map svg{width:100%;height:auto;min-height:320px}@media(max-width:950px){.team-grid{grid-template-columns:1fr}}
+</style>
+</head><body>
 <header><div><div class="brand">✦ Project Navigator</div><small>GANTT · PERT · BUDGET & REPORTING</small></div><div class="right"><span class="pill">● Nessun progetto caricato</span><button class="btn small" id="exportTop">↓ Backup JSON</button></div></header>
 <div class="layout"><aside id="nav"><button class="navbutton active" data-view="abstract">◇ &nbsp; Abstract</button><button class="navbutton" data-view="home">▦ &nbsp; Panoramica</button><button class="navbutton" data-view="roadmap">◫ &nbsp; Gantt</button><button class="navbutton" data-view="catalog">☷ &nbsp; Esplora progetto</button><button class="navbutton" data-view="pert">◉ &nbsp; PERT interattivo</button><button class="navbutton" data-view="budget">€ &nbsp; Budget e costi</button><button class="navbutton" data-view="entries">✎ &nbsp; Rendicontazione</button><button class="navbutton" data-view="settings">⚙ &nbsp; Dati & backup</button><div class="asidefoot">Modello indipendente dal progetto.<br>I dati restano nel browser fino all’esportazione.</div></aside><main id="main"></main></div>
 <div id="shade" class="shade"></div><section id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Dettagli elemento"></section>
-<script>let DATA={"meta":{"name":"Nuovo progetto","shortName":"Progetto","durationMonths":12,"startDate":"","description":""},"wp":{},"tasks":[],"partners":[],"pert":[],"links":[],"wpLinks":[],"allDeliverables":[],"allMilestones":[]};
+<script>let DATA={"meta":{"name":"Nuovo progetto","shortName":"Progetto","durationMonths":12,"startDate":"","description":"","subtitle":""},"wp":{},"tasks":[],"partners":[],"pert":[],"links":[],"wpLinks":[],"allDeliverables":[],"allMilestones":[]};
 const BASE_PROJECT=JSON.parse(JSON.stringify(DATA));
 const KEY='ProjectNavigator_blank_release_v9_1';const money=x=>new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Number(x)||0);const num=x=>new Intl.NumberFormat('it-IT',{maximumFractionDigits:2}).format(Number(x)||0);const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));const ix=id=>DATA.tasks.find(x=>x.id===id);const dateAt=m=>{let a=new Date((DATA.meta?.startDate||"2026-01-01")+"T12:00:00");return new Date(a.getFullYear(),a.getMonth()+m-1,1)};const stamp=m=>dateAt(m).toLocaleDateString('it-IT',{month:'short',year:'numeric'});const monthOf=date=>{const d=new Date(date+'T12:00:00'),a=new Date((DATA.meta?.startDate||'2026-01-01')+'T12:00:00');return (d.getFullYear()-a.getFullYear())*12+d.getMonth()-a.getMonth()+1}; let partners=DATA.partners;const partnerName=p=>p.short;
 function initial(){return {project:null,tasks:{},notes:{},attachments:{},budgets:{},rates:{},allocations:{},entries:[],manualLinks:[],settings:{partner:'Tutti',period:'annual',granularity:'quarter',category:'all',countries:[]},pertOffsets:{},researchers:[],objectProgress:{},identity:{logo:null,logoName:'',accent:'#075c69'}}}let state;try{state=Object.assign(initial(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{state=initial()}if(state.project&&Array.isArray(state.project.tasks)){DATA=state.project;partners=DATA.partners;}const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){alert('Spazio locale insufficiente. Esporta un backup ed elimina allegati voluminosi.')}};
@@ -163,7 +170,7 @@ render=function(){oldRender();if(view==='researchers')renderResearchers($('#main
 const nav=document.querySelector('aside#nav');nav.querySelector('[data-view="entries"]').insertAdjacentHTML('afterend','<button class="navbutton" data-view="researchers">♧ &nbsp; Partner &amp; Team</button>');nav.querySelector('[data-view="researchers"]').addEventListener('click',()=>setView('researchers'));
 
 /* Project Navigator 5 — progetto vuoto e modello pubblicabile */
-function blankProjectModel(){return {meta:{name:'Nuovo progetto',shortName:'Progetto',durationMonths:12,startDate:'',description:'',abstract:{structure:'',objectives:'',innovation:'',challenges:''}},wp:{},tasks:[],partners:[],pert:[],links:[],wpLinks:[],allDeliverables:[],allMilestones:[]}}
+function blankProjectModel(){return {meta:{name:'Nuovo progetto',shortName:'Progetto',durationMonths:12,startDate:'',description:'',subtitle:'',abstract:{structure:'',objectives:'',innovation:'',challenges:''}},wp:{},tasks:[],partners:[],pert:[],links:[],wpLinks:[],allDeliverables:[],allMilestones:[]}}
 function isProjectBlank(){return !Object.keys(DATA.wp||{}).length&&!DATA.tasks?.length&&!DATA.partners?.length&&!DATA.allDeliverables?.length&&!DATA.allMilestones?.length}
 function emptyProjectNow(){if(!confirm('ATTENZIONE: svuotare completamente progetto, dati gestionali, ricercatori, note, budget, documenti e logo? Esporta prima un backup.'))return;if(!confirm('Confermi la cancellazione DEFINITIVA dei dati attualmente memorizzati in questo browser?'))return;let fresh=blankProjectModel();state=initial();DATA=fresh;partners=[];state.project=JSON.parse(JSON.stringify(fresh));state.settings.partner='Tutti';state.settings.researchPartner='Tutti';selectedPartner='Tutti';closeDrawer();save();setView('home')}
 function downloadEmptyTemplate(){
@@ -211,22 +218,67 @@ function projectAbstract(){
  if(value && typeof value==='object')return value;
  return {};
 }
+/* Markdown locale e sicuro: nessuna libreria esterna, nessun HTML fornito dall'utente. */
+function abstractMarkdown(source){
+ const escaped=v=>esc(v);
+ function inlineMd(str){
+  let t=escaped(str),holds=[];
+  const hold=html=>{const key='MDPLACEHOLDER'+holds.length+'END';holds.push(html);return key};
+  t=t.replace(/`([^`\n]+)`/g,(_,v)=>hold('<code>'+v+'</code>'));
+  t=t.replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g,(_,label,url)=>hold('<a href="'+url.replace(/&amp;/g,'&amp;')+'" target="_blank" rel="noopener noreferrer">'+label+'</a>'));
+  t=t.replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>').replace(/__([^_\n]+)__/g,'<strong>$1</strong>');
+  t=t.replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<em>$2</em>').replace(/(^|[^_])_([^_\n]+)_/g,'$1<em>$2</em>');
+  t=t.replace(/~~([^~\n]+)~~/g,'<del>$1</del>');
+  holds.forEach((value,i)=>{t=t.replace('MDPLACEHOLDER'+i+'END',()=>value)});
+  return t;
+ }
+ const lines=String(source??'').replace(/\r\n?/g,'\n').split('\n');
+ let out=[],items=[],kind='',paragraph=[],code=[],inCode=false;
+ const flushParagraph=()=>{if(paragraph.length){out.push('<p>'+paragraph.map(inlineMd).join('<br>')+'</p>');paragraph=[]}};
+ const flushList=()=>{if(items.length){out.push('<'+kind+'>'+items.map(x=>'<li>'+inlineMd(x)+'</li>').join('')+'</'+kind+'>');items=[];kind=''}};
+ const flushCode=()=>{out.push('<pre><code>'+escaped(code.join('\n'))+'</code></pre>');code=[]};
+ for(const line of lines){
+  if(/^\s*```/.test(line)){flushParagraph();flushList();if(inCode)flushCode();inCode=!inCode;continue}
+  if(inCode){code.push(line);continue}
+  if(!line.trim()){flushParagraph();flushList();continue}
+  let match;
+  if((match=line.match(/^\s{0,3}(#{1,4})\s+(.+)$/))){flushParagraph();flushList();const level=Math.min(match[1].length+2,6);out.push('<h'+level+'>'+inlineMd(match[2])+'</h'+level+'>');continue}
+  if(/^\s*(---+|\*\*\*+)\s*$/.test(line)){flushParagraph();flushList();out.push('<hr>');continue}
+  if((match=line.match(/^\s{0,3}>\s?(.*)$/))){flushParagraph();flushList();out.push('<blockquote>'+inlineMd(match[1])+'</blockquote>');continue}
+  if((match=line.match(/^\s*[-*+]\s+(.+)$/))){flushParagraph();if(kind!=='ul')flushList();kind='ul';items.push(match[1]);continue}
+  if((match=line.match(/^\s*\d+[.)]\s+(.+)$/))){flushParagraph();if(kind!=='ol')flushList();kind='ol';items.push(match[1]);continue}
+  flushList();paragraph.push(line);
+ }
+ if(inCode)flushCode();flushParagraph();flushList();
+ return out.join('')||'<p class="muted">Da compilare.</p>';
+}
 function renderAbstractPage(root){
- const a=projectAbstract();
+ const a=projectAbstract(), meta=DATA.meta||{};
+ const headings=meta.abstractHeadings||{};
  const exists=ABSTRACT_SECTIONS.some(([k])=>String(a[k]||'').trim());
- root.innerHTML=header('Abstract del progetto','Una sintesi leggibile di struttura, finalità, innovazione e sfide',`<button class="btn" id="editAbstract">✎ Modifica abstract</button>`)+
- `<section class="panel abstract-intro"><span class="object-tag">PROGETTO</span><h2>${esc(DATA.meta?.name||'Nuovo progetto')}</h2><p class="help">${esc(DATA.meta?.shortName||'')} · ${Number(DATA.meta?.durationMonths)||0} mesi · ${esc(DATA.meta?.startDate||'Data di avvio da definire')}</p><p>${exists?'I punti chiave per orientarsi nel progetto. Questa sintesi è modificabile e viene inclusa nell’archivio completo JSON.':'Questo progetto non ha ancora un abstract: puoi aggiungerlo con il pulsante “Modifica abstract”.'}</p></section>`+
- `<div class="abstract-cards">${ABSTRACT_SECTIONS.map(([key,title],i)=>`<section class="panel abstract-summary"><div class="abstract-number">0${i+1}</div><h2>${title}</h2><p>${esc(a[key]||'Da compilare.')}</p>${key==='objectives'&&Array.isArray(DATA.meta?.objectives)&&DATA.meta.objectives.length?`<ol class="objectives-enumeration">${DATA.meta.objectives.map(o=>`<li><strong>${esc(o.id)} · ${esc(o.title)}</strong><div>${esc(o.description)}</div></li>`).join('')}</ol>`:''}</section>`).join('')}</div>`+
- `<section class="panel"><div class="buttons"><button class="btn primary" id="abstractGoExplore">Esplora progetto</button><button class="btn" id="abstractGoRoadmap">Gantt</button><button class="btn" id="abstractGoOverview">Panoramica</button></div><p class="help">Testo di sintesi del progetto: non sostituisce la descrizione integrale della proposal.</p></section>`;
+ root.innerHTML=header('Abstract del progetto','Descrizione sintetica del progetto · supporto Markdown',`<button class="btn" id="editProjectIdentity">✎ Titolo e sottotitoli</button><button class="btn primary" id="editAbstract">✎ Modifica contenuti</button>`)+
+ `<section class="panel abstract-intro"><span class="object-tag">PROGETTO</span><h2>${esc(meta.name||'Nuovo progetto')}</h2>${meta.subtitle?`<p class="project-abstract-subtitle">${esc(meta.subtitle)}</p>`:''}<p class="help">${esc(meta.shortName||'')} · ${Number(meta.durationMonths)||0} mesi · ${esc(meta.startDate||'Data di avvio da definire')}</p><p>${exists?'I contenuti sono modificabili in Markdown e inclusi nell’archivio JSON del progetto.':'Questo progetto non ha ancora un abstract: puoi aggiungerlo con “Modifica contenuti”.'}</p></section>`+
+ `<div class="abstract-cards">${ABSTRACT_SECTIONS.map(([key,title],i)=>`<section class="panel abstract-summary"><div class="abstract-number">0${i+1}</div><h2>${esc(headings[key]||title)}</h2><div class="markdown-content">${abstractMarkdown(a[key])}</div>${key==='objectives'&&Array.isArray(meta.objectives)&&meta.objectives.length?`<ol class="objectives-enumeration">${meta.objectives.map(o=>`<li><strong>${esc(o.id)} · ${esc(o.title)}</strong><div>${esc(o.description)}</div></li>`).join('')}</ol>`:''}</section>`).join('')}</div>`+
+ `<section class="panel"><div class="buttons"><button class="btn primary" id="abstractGoExplore">Esplora progetto</button><button class="btn" id="abstractGoRoadmap">Gantt</button><button class="btn" id="abstractGoOverview">Panoramica</button></div><p class="help">L’abstract non sostituisce la descrizione integrale della proposal.</p></section>`;
+ $('#editProjectIdentity').onclick=()=>{
+  openDrawer(`<h2>Titolo e sottotitoli</h2><p class="help">Modifica i testi mostrati nell’Abstract. Sono salvati in <code>meta</code> e inclusi nel backup JSON.</p><div class="field"><label for="projectTitleInput">Titolo del progetto</label><input id="projectTitleInput" value="${esc(meta.name||'')}" maxlength="300"></div><div class="field"><label for="projectShortInput">Nome breve (anche nell’intestazione)</label><input id="projectShortInput" value="${esc(meta.shortName||'')}" maxlength="100"></div><div class="field"><label for="projectSubtitleInput">Sottotitolo del progetto</label><textarea id="projectSubtitleInput" rows="3">${esc(meta.subtitle||'')}</textarea></div><h3 style="margin-top:20px">Titoli delle quattro sezioni</h3>${ABSTRACT_SECTIONS.map(([k,label])=>`<div class="field"><label for="heading_${k}">${label}</label><input id="heading_${k}" value="${esc(headings[k]||label)}" maxlength="120"></div>`).join('')}<div class="buttons" style="margin-top:20px"><button class="btn primary" id="saveProjectIdentity">Salva</button><button class="btn" id="cancelProjectIdentity">Annulla</button></div>`);
+  $('#cancelProjectIdentity').onclick=closeDrawer;
+  $('#saveProjectIdentity').onclick=()=>{
+   const title=$('#projectTitleInput').value.trim(),short=$('#projectShortInput').value.trim(),subtitle=$('#projectSubtitleInput').value.trim();
+   if(!title){alert('Inserisci il titolo del progetto.');return}
+   const newHeadings={};for(const [k,label] of ABSTRACT_SECTIONS)newHeadings[k]=$('#heading_'+k).value.trim()||label;
+   modifyProject(p=>{p.meta=p.meta||{};p.meta.name=title;p.meta.shortName=short||title;p.meta.subtitle=subtitle;p.meta.abstractHeadings=newHeadings});closeDrawer();
+  };
+ };
  $('#editAbstract').onclick=()=>{
-  openDrawer(`<h2>Modifica abstract</h2><p class="help">Le modifiche saranno salvate nel modello del progetto e nei successivi export JSON.</p>`+
-  ABSTRACT_SECTIONS.map(([key,title])=>`<div class="field" style="margin-bottom:14px"><label for="abs_${key}">${title}</label><textarea id="abs_${key}" rows="5" style="width:100%;min-height:110px">${esc(a[key]||'')}</textarea></div>`).join('')+
-  `<div class="buttons"><button class="btn primary" id="saveAbstract">Salva abstract</button><button class="btn" id="cancelAbstract">Annulla</button></div>`);
+  openDrawer(`<h2>Modifica contenuti Markdown</h2><p class="help">Usa **grassetto**, *corsivo*, elenchi con - o 1., titoli con ##, link [testo](https://...) e blocchi di codice con tre backtick. Il codice HTML inserito viene trattato come testo.</p>`+
+  ABSTRACT_SECTIONS.map(([key,title])=>`<div class="field" style="margin-bottom:14px"><label for="abs_${key}">${esc(headings[key]||title)}</label><textarea id="abs_${key}" rows="7" style="width:100%;min-height:145px">${esc(a[key]||'')}</textarea></div>`).join('')+
+  `<div class="buttons"><button class="btn" id="previewAbstract">Anteprima</button><button class="btn primary" id="saveAbstract">Salva contenuti</button><button class="btn" id="cancelAbstract">Annulla</button></div><div id="abstractLivePreview" class="markdown-content" style="margin-top:14px"></div>`);
   $('#cancelAbstract').onclick=closeDrawer;
+  $('#previewAbstract').onclick=()=>{$('#abstractLivePreview').innerHTML=ABSTRACT_SECTIONS.map(([key,title])=>`<h3>${esc(headings[key]||title)}</h3>${abstractMarkdown($('#abs_'+key).value)}`).join('<hr>')};
   $('#saveAbstract').onclick=()=>{
    const next={};for(const [key] of ABSTRACT_SECTIONS)next[key]=$('#abs_'+key).value.trim();
-   modifyProject(p=>{p.meta=p.meta||{};p.meta.abstract=next});
-   closeDrawer();
+   modifyProject(p=>{p.meta=p.meta||{};p.meta.abstract=next});closeDrawer();
   };
  };
  $('#abstractGoExplore').onclick=()=>setView('catalog');
@@ -316,6 +368,103 @@ function renderBudgetV10(root){
  bindOpen(root)
 }
 renderBudget=renderBudgetV10;
+
+
+/* v12 — anagrafica partner estesa, pin con zoom & pan; nessuna dipendenza esterna */
+const TEAM_FIELD_SCHEMA=[
+ ['short','Acronimo / codice partner'],['name','Nome visualizzato'],['fullName','Denominazione completa'],
+ ['legalName','Ragione sociale (Part A)'],['pic','Codice PIC'],['vatNumber','Partita IVA / VAT'],['fiscalCode','Codice fiscale'],
+ ['organizationType','Tipologia organizzazione (dettagliata)'],['organizationCategory','Categoria (Part A)'],
+ ['consortiumRole','Ruolo nel consorzio'],['fundingRoute','Ente / canale finanziamento'],
+ ['description','Descrizione istituzionale'],['departments','Dipartimenti / unità operative'],
+ ['website','Sito web'],['address','Indirizzo completo'],['city','Città'],['region','Regione'],['country','Paese'],
+ ['employees','Numero dipendenti'],['lat','Latitudine'],['lon','Longitudine']
+];
+function teamPartnerEditorV12(p){
+ const inputs=TEAM_FIELD_SCHEMA.map(([key,label])=>{
+ let value=String(p[key]??'');let large=['description','departments','address'].includes(key);
+ let elem=large?`<textarea rows="3" data-p-field="${key}">${esc(value)}</textarea>`:
+ `<input ${['lat','lon'].includes(key)?'type="number" step="any"':'type="text"'} data-p-field="${key}" value="${esc(value)}">`;
+ return `<div class="field ${large?'team-wide':''}"><label>${esc(label)}</label>${elem}</div>`;
+ }).join('');
+ openDrawer(`<h2>Modifica partner · ${esc(p.short)}</h2><p class="help">Puoi modificare anche l'acronimo. I riferimenti strutturati a questo partner saranno aggiornati mantenendo la cronologia gestionale; i dati economici provenienti da altri partner non sono trasferiti automaticamente.</p><div class="fields team-edit-fields">${inputs}</div><h3>Referenti organizzativi (Part A)</h3><div class="list">${(p.contacts||[]).map(c=>`<div class="compact-row"><b>${esc((c.first||'')+' '+(c.last||''))}</b> · ${esc(c.kind||'')} · ${esc(c.role||'')}<br>${esc(c.email||'')} ${esc(c.phone||'')}</div>`).join('')||'<p class="help">Nessun referente presente nella Part A.</p>'}</div><div class="field"><label><input id="pIsSme" type="checkbox" ${p.isSME?'checked':''}> PMI / SME</label></div><div class="buttons"><button class="btn primary" id="savePartnerV12">Salva partner</button><button class="btn" id="cancelPartnerV12">Annulla</button></div>`);
+ $('#cancelPartnerV12').onclick=closeDrawer;
+ $('#savePartnerV12').onclick=()=>{
+  let fields={};$('#drawer').querySelectorAll('[data-p-field]').forEach(x=>fields[x.dataset.pField]=x.value.trim());
+  let prior=p.short, next=fields.short;
+  if(!next)return alert('L’acronimo del partner è obbligatorio');
+  if(next!==prior&&partners.some(x=>x.short.toLowerCase()===next.toLowerCase()))return alert('Esiste già un partner con questo acronimo');
+  const lat=fields.lat,lon=fields.lon;
+  if((lat==='')!==(lon===''))return alert('Inserisci entrambe le coordinate, oppure nessuna');
+  if(lat!==''&&(!Number.isFinite(+lat)||!Number.isFinite(+lon)||Math.abs(+lat)>90||Math.abs(+lon)>180))return alert('Coordinate non valide');
+  fields.lat=lat===''?null:Number(lat);fields.lon=lon===''?null:Number(lon);
+  fields.isSME=$('#pIsSme').checked;
+  // Update project data, with explicit FK-style replacement in structured references.
+  let updated=JSON.parse(JSON.stringify(DATA));const rec=updated.partners.find(x=>x.short===prior);if(!rec)return;
+  Object.assign(rec,fields);if(fields.city!==p.city||fields.lat!==p.lat||fields.lon!==p.lon)rec.locationSource='Modificata nell’app';
+  if(prior!==next){
+   let replace=(s)=>typeof s==='string'?s.split(prior).join(next):s;
+   Object.values(updated.wp||{}).forEach(w=>{if(w.lead)w.lead=replace(w.lead)});
+   updated.tasks.forEach(t=>{t.lead=replace(t.lead);t.partners=replace(t.partners)});
+   updated.allDeliverables.forEach(d=>{d.lead=replace(d.lead)});
+   updated.allMilestones.forEach(m=>{m.lead=replace(m.lead)});
+   if(updated.irst?.partner===prior)updated.irst.partner=next;
+  }
+  try{checkProject(updated)}catch(e){return alert('Modifica non valida: '+e.message)}
+  // Update state only after validation.
+  if(prior!==next){
+    const updatePrefixMap=(obj)=>{let o={};Object.entries(obj||{}).forEach(([k,v])=>{let nk=(k===prior?next:k.startsWith(prior+'|')?next+k.slice(prior.length):k);o[nk]=v});return o};
+    ['budgets','allocations','rates'].forEach(k=>state[k]=updatePrefixMap(state[k]));
+    state.researchers.forEach(r=>{if(r.partner===prior)r.partner=next});
+    state.entries.forEach(e=>{if(e.partner===prior)e.partner=next});
+    if(state.financialBudget?.byPartner?.[prior]){state.financialBudget.byPartner[next]=state.financialBudget.byPartner[prior];delete state.financialBudget.byPartner[prior]}
+    ['partner','researchPartner'].forEach(k=>{if(state.settings[k]===prior)state.settings[k]=next});
+    if(Array.isArray(state.settings.budgetPartners))state.settings.budgetPartners=state.settings.budgetPartners.map(s=>s===prior?next:s);
+    if(selectedPartner===prior)selectedPartner=next;
+    if(state.notes?.[prior]){state.notes[next]=state.notes[prior];delete state.notes[prior]}
+    if(state.attachments?.[prior]){state.attachments[next]=state.attachments[prior];delete state.attachments[prior]}
+    if(state.objectProgress?.[prior]){state.objectProgress[next]=state.objectProgress[prior];delete state.objectProgress[prior]}
+  }
+  setProject(updated);closeDrawer();setView('researchers');
+ }
+}
+function teamMapV12(selected){
+ const initial=teamMap(selected);return `<div class="map-nav"><div class="buttons"><button class="btn small" id="teamZoomIn" title="Ingrandisci">＋</button><button class="btn small" id="teamZoomOut" title="Riduci">－</button><button class="btn small" id="teamZoomReset">Centra</button></div><small>Rotella / trackpad: zoom · trascina: sposta</small></div>${initial}`;
+}
+function bindTeamMapV12(root){
+ const holder=root.querySelector('.team-map'),svg=holder?.querySelector('svg');if(!svg)return;
+ const base={x:0,y:0,w:860,h:490};let box={...base};
+ function apply(){svg.setAttribute('viewBox',`${box.x} ${box.y} ${box.w} ${box.h}`)}
+ function zoom(factor,px=.5,py=.5){let nw=Math.max(95,Math.min(860,box.w*factor)),nh=nw*490/860;
+  let rx=box.x+box.w*px,ry=box.y+box.h*py;
+  box.x=rx-nw*px;box.y=ry-nh*py;box.w=nw;box.h=nh;apply()}
+ root.querySelector('#teamZoomIn').onclick=()=>zoom(.75);
+ root.querySelector('#teamZoomOut').onclick=()=>zoom(1.33);
+ root.querySelector('#teamZoomReset').onclick=()=>{box={...base};apply()};
+ svg.addEventListener('wheel',e=>{e.preventDefault();let r=svg.getBoundingClientRect();zoom(e.deltaY<0?.85:1.18,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)},{passive:false});
+ let drag=null,moved=false;
+ svg.addEventListener('pointerdown',e=>{if(e.target.closest('[data-team-pin]'))return; drag={x:e.clientX,y:e.clientY,view:{...box}};moved=false;svg.setPointerCapture(e.pointerId)});
+ svg.addEventListener('pointermove',e=>{if(!drag)return;let r=svg.getBoundingClientRect();let dx=(e.clientX-drag.x)*drag.view.w/r.width,dy=(e.clientY-drag.y)*drag.view.h/r.height;if(Math.abs(dx)+Math.abs(dy)>2)moved=true;box.x=drag.view.x-dx;box.y=drag.view.y-dy;apply()});
+ for(const evt of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(evt,()=>{drag=null});
+ svg.style.touchAction='none';svg.style.cursor='grab';
+}
+function renderPartnerTeamV12(root){
+ // Reuse the production v9 layout, then enrich the partner table and insert interactive controls.
+ renderResearchersV9(root);
+ const table=root.querySelector('.team-partners table');
+ if(table){
+  table.querySelector('thead tr').innerHTML='<th>#</th><th>Acronimo</th><th>Nome completo</th><th>Tipologia</th><th>Descrizione</th><th>Paese</th><th>PIC</th><th>Partita IVA</th><th>Ricercatori</th><th>Modifica</th>';
+  table.querySelector('tbody').innerHTML=partners.map((p,i)=>`<tr data-team-partner="${esc(p.short)}" class="${state.settings.researchPartner===p.short?'is-selected':''}"><td>${i+1}</td><td><button class="link" data-open="${esc(p.short)}">${esc(p.short)}</button></td><td title="${esc(p.description||'')}">${esc(p.fullName||p.legalName||p.name)}</td><td>${esc(p.organizationType||p.organizationCategory||'—')}</td><td class="team-description" title="${esc(p.description||'')}">${esc((p.description||'—').slice(0,125))}${(p.description||'').length>125?'…':''}</td><td>${esc(teamLocation(p).country||'—')}</td><td>${esc(p.pic||'—')}</td><td>${esc(p.vatNumber||'—')}</td><td>${state.researchers.filter(r=>r.partner===p.short).length}</td><td><button class="btn small" data-edit-partner="${esc(p.short)}">Modifica</button></td></tr>`).join('')||'<tr><td colspan="10">Nessun partner.</td></tr>';
+  // Replace old listeners (deleted by innerHTML).
+  table.querySelectorAll('[data-team-partner]').forEach(tr=>tr.addEventListener('click',e=>{if(e.target.closest('button'))return;state.settings.researchPartner=tr.dataset.teamPartner;save();render()}));
+  table.querySelectorAll('[data-edit-partner]').forEach(b=>b.onclick=()=>teamPartnerEditorV12(partners.find(p=>p.short===b.dataset.editPartner)));
+  bindOpen(table);
+ }
+ const section=root.querySelector('.team-map');if(section) section.insertAdjacentHTML('beforebegin','<div class="map-nav"><div class="buttons"><button class="btn small" id="teamZoomIn">＋ Zoom</button><button class="btn small" id="teamZoomOut">－ Zoom</button><button class="btn small" id="teamZoomReset">Centra</button></div><small>Rotella: zoom · trascina: pan</small></div>');
+ bindTeamMapV12(root);
+}
+const renderResearchersV9=renderResearchers;
+renderResearchers=renderPartnerTeamV12;
 
 render();
 </script></body></html>
