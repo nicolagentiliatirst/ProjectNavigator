@@ -1,3 +1,16 @@
+# Project Navigator v13.1 — 1 dicembre 2026
+
+## Novità
+
+- **Gantt:** selettore di ordinamento **WP e numero task** (predefinito) oppure **data di inizio prevista**. Gli ID sono confrontati numericamente (`T3.10` segue `T3.9`), indipendentemente dal mese di partenza.
+- **Logo:** il PNG OncoAI fornito con il progetto è incorporato in `oncoai.json` come URI `data:image/png;base64,...`, sia in `project.identity` sia in `data.identity` per compatibilità con i backup.
+- Il logo viene mostrato nell'intestazione e nell'Abstract, e può essere modificato o eliminato da **Dati & backup → Identità del progetto**. L'esportazione completa lo conserva nel JSON.
+- Il logo incorporato è raster (PNG), **non è un SVG vettoriale**. Nessun file immagine separato è necessario.
+
+## Distribuzione
+
+Il pacchetto contiene esclusivamente `index.html`, `oncoai.json`, `readme.md`. L'HTML non include i dati della proposta; importarli da Dati & backup. Se hai dati locali, esportali prima di importare il nuovo JSON.
+
 # Project Navigator v13.0 — 1 dicembre 2026
 
 ## Novità
