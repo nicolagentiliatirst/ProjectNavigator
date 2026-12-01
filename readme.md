@@ -1,4 +1,4 @@
-# Project Navigator v13.2 — 1 dicembre 2026
+# Project Navigator v13.3 — 1 dicembre 2026
 
 ## Aggiornamenti
 - **Avanzamento unico:** la modifica di stato e percentuale in qualsiasi scheda task aggiorna la stessa registrazione, usata da Gantt e Panoramica. Il Gantt evidenzia la percentuale e la Panoramica visualizza task completati, in corso e avanzamento medio non ponderato.
@@ -85,3 +85,10 @@ I referenti organizzativi presenti in Part A sono conservati nel profilo partner
 - La dicitura nell'intestazione è ora dinamica: se l'app contiene oggetti del progetto mostra il nome breve e **progetto caricato**, altrimenti **Nessun progetto caricato**. Si aggiorna dopo importazione JSON, svuotamento e modifiche al progetto, anche dopo F5.
 - La versione software e la data di rilascio sono mostrate nel piè di pagina laterale: **v12.1 — 1 dicembre 2026**.
 - I dati del progetto e la chiave localStorage restano invariati rispetto alla v12 per conservare la compatibilità.
+
+
+## Novità v13.3 — Tema e colori
+
+Nella sezione Dati & backup → Identità del progetto è disponibile il pannello **Tema e colori**: 12 colori modificabili per header, menu, sfondo, schede, testi, accento e quattro tipologie di barre Gantt; selezione del font fra cinque famiglie di sistema; anteprima immediata e ripristino palette predefinita. Il tema è salvato in `identity.theme` nel JSON e nel localStorage. I vecchi archivi rimangono compatibili e adottano i colori predefiniti se non contengono `identity.theme`. Il selettore “Colore principale” preesistente continua a funzionare.
+
+**Avvertenza:** è possibile selezionare combinazioni con scarso contrasto; privilegiare abbinamenti leggibili. La distinzione semantica di errori e percorso critico PERT resta indipendente dal tema.
