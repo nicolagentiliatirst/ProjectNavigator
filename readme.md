@@ -1,3 +1,23 @@
+# Project Navigator v13.4 — 14 dicembre 2026
+
+## Nuovo Gantt
+- Filtro per Work Package, combinabile con il filtro partner e l’ordinamento task.
+- Visualizzazione opzionale di deliverable (rombo giallo) e milestone (cerchio viola) su righe dedicate, allineate ai mesi del Gantt.
+- Click su marker per aprire il dettaglio; i filtri vengono salvati in `state.settings` e inclusi nell’esportazione JSON.
+- Con un partner selezionato, gli eventi vengono filtrati sulla responsabilità `lead` documentata; le attività continuano a usare lead e partecipanti.
+- Le rappresentazioni dei periodi non sono state modificate; le scadenze derivano esclusivamente dai mesi presenti nel JSON.
+
+## Dati
+Il file `oncoai.json` incluso riprende l’ultimo archivio IRST aggiornato. Come da release precedenti, le allocazioni IRST di dettaglio non sostituiscono automaticamente il budget ufficiale.
+
+## Installazione
+Estrarre `index.html`, `oncoai.json` e `readme.md`. Aprire `index.html` in un browser e importare `oncoai.json` dalla sezione Dati & backup. Il file HTML non contiene i dati specifici del progetto.
+
+## Importante
+Se nel browser sono presenti modifiche locali, esportare un backup prima di importare il JSON: l’importazione sostituisce lo stato locale. In GitHub Pages mantenere `oncoai.json` escluso dalla pubblicazione mediante `.gitignore`.
+
+---
+
 # Project Navigator v13.3 — 1 dicembre 2026
 
 ## Aggiornamenti
